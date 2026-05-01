@@ -1,0 +1,45 @@
+# ──────────────────────────────────────────────────────────────────────────────
+# Arabic SLR — Linux Python dependencies (verified working set)
+#
+# Usage:
+#   pip install -r requirements.txt
+#
+# Prerequisites (NOT installed by pip — see README_LINUX.md §2 and §3):
+#   - NVIDIA driver >= 515  (sudo ubuntu-drivers autoinstall)
+#   - apt system packages   (build-essential, cmake, swig, libboost-all-dev,
+#                            python3-tk, libgl1-mesa-glx, fonts-noto, ...)
+#   - Model weights file    (best_dev_02.20_epoch37_model.pt — see README §9)
+# ──────────────────────────────────────────────────────────────────────────────
+
+# PyTorch CUDA 11.7 wheels (must come from the official PyTorch index)
+--extra-index-url https://download.pytorch.org/whl/cu117
+torch==2.0.1+cu117
+torchvision==0.15.2+cu117
+
+# Core scientific stack — DO NOT upgrade numpy to 2.x (breaks torch tensor build)
+numpy==1.26.4
+scipy
+
+# MediaPipe + its protobuf pin (4.x/5.x break MediaPipe 0.10.9)
+mediapipe==0.10.9
+protobuf==3.20.3
+absl-py==2.4.0
+
+# OpenCV — headless build (no Qt/GTK conflicts; we use Tk for the UI)
+opencv-python-headless==4.8.1.78
+
+# Imaging / UI
+Pillow==12.2.0
+
+# Arabic text shaping for the subtitle bar
+arabic-reshaper==3.0.0
+python-bidi==0.6.7
+
+# Config / logging / progress
+PyYAML==6.0.3
+tqdm==4.67.3
+matplotlib==3.10.9
+
+# CTC beam-search decoder — built from source (no PyPI wheel available).
+# Requires libboost-all-dev + cmake + swig (apt). See README §6.
+ctcdecode @ git+https://github.com/parlance/ctcdecode.git
