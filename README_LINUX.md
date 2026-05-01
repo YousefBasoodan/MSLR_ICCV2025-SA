@@ -267,21 +267,35 @@ cd MSLR_ICCV2025-SA
 
 ### 9.2 Download the model weights (850 MB)
 
-The model weight file is too large for a regular GitHub commit (>100 MB), so it
-is published as a **GitHub Release asset** of the same repository. Download it
-directly with `wget`:
+The model weight file is too large for a regular GitHub commit (>100 MB).
+It is hosted on **Google Drive** by the original authors of the model
+(see the project's main [README.md](README.md) → "Running the Model" table →
+**Signer Independent — Baseline Dev 2.2%**).
+
+**Direct Google Drive link:**
+<https://drive.google.com/file/d/1rGc6MqYeEm_JR6AZWweEWrX8e_X26v_p/view?usp=drive_link>
+
+#### Option A — One-line command-line download (recommended)
+Use [`gdown`](https://github.com/wkentaro/gdown) (a small helper that handles
+Google Drive's large-file confirmation token automatically):
 
 ```bash
+pip install gdown
 mkdir -p work_dir/si
-wget -O work_dir/si/best_dev_02.20_epoch37_model.pt \
-    https://github.com/YousefBasoodan/MSLR_ICCV2025-SA/releases/download/v1.0/best_dev_02.20_epoch37_model.pt
+gdown 1rGc6MqYeEm_JR6AZWweEWrX8e_X26v_p \
+      -O work_dir/si/best_dev_02.20_epoch37_model.pt
 ```
 
-Or download manually from the **Releases** tab of the repo:
-<https://github.com/YousefBasoodan/MSLR_ICCV2025-SA/releases>
-and place the file at `work_dir/si/best_dev_02.20_epoch37_model.pt`.
+#### Option B — Manual download via browser
+1. Open the Google Drive link above.
+2. Click the download button (top-right).
+3. Move the downloaded file into `work_dir/si/` inside the repo:
+   ```bash
+   mkdir -p work_dir/si
+   mv ~/Downloads/best_dev_02.20_epoch37_model.pt work_dir/si/
+   ```
 
-Verify the file is in place and not corrupted:
+#### Verify the file is in place
 ```bash
 ls -lh work_dir/si/best_dev_02.20_epoch37_model.pt
 # expected size: ~850 MB
